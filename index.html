@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Prep Pro Studio — Bimbel AI Pribadi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">IP</div>
+        <div class="brand-text">
+          <strong>IELTS Prep Pro</strong>
+          <span>● All Premium Unlocked</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="sidebarNav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="speaking">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          AI Speaking Lab
+        </button>
+        <button class="nav-item" data-view="writing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Writing Evaluator
+        </button>
+        <button class="nav-item" data-view="grammar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+          Grammar Studio
+        </button>
+        <button class="nav-item" data-view="vocab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          Vocab Bank
+        </button>
+        <button class="nav-item" data-view="errors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Error Log
+          <span class="nav-badge" id="errorNavBadge" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-view="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+          Band Calc & Tips
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pro-banner">
+          <strong>✦ Akses Premium Terbuka</strong>
+          <p>Semua simulasi AI Speaking, evaluasi Writing, grammar & vocab tanpa batas.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="openSettingsBtn">Atur Target & Tanggal Ujian</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Ringkasan latihan, skor estimasi, dan fokus harian Anda.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill pro">PRO 100% Unlocked</span>
+          <span class="pill countdown" id="countdownPill">Menghitung...</span>
+          <button class="icon-btn" id="themeToggle" title="Ganti Tema Terang/Gelap" aria-label="Ganti Tema">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero-card card">
+            <div>
+              <h2>Siap Tembus Target Band <span id="heroTargetBand">7.5</span>?</h2>
+              <p>Semua fitur bimbel premium terbuka penuh: penguji AI Speaking interaktif berbasis suara, evaluasi kesalahan Writing per kalimat, modul Grammar penting, dan bank kosakata Basic → Advanced yang bisa Anda tambah sendiri.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-white" data-goto="speaking">🎙 Mulai AI Speaking</button>
+              <button class="btn btn-ghost-white" data-goto="writing">✍ Evaluasi Writing</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom: 18px;">
+            <div class="card stat-card">
+              <span class="stat-label">Target Band</span>
+              <span class="stat-value" id="statTargetBand">7.5</span>
+              <span class="stat-sub" id="statCountdownText">British Council IELTS</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label">Kosakata Dikuasai</span>
+              <span class="stat-value" id="statVocabMastered">0 / 36</span>
+              <span class="stat-sub" id="statVocabCustom">0 kata kustom ditambahkan</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label">Sesi AI Speaking & Writing</span>
+              <span class="stat-value" id="statSessions">0</span>
+              <span class="stat-sub" id="statLastBand">Belum ada estimasi band</span>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label">Catatan Kesalahan Aktif</span>
+              <span class="stat-value" id="statOpenErrors">0</span>
+              <span class="stat-sub">Otomatis terekam dari evaluasi</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Rencana Fokus Cepat Hari Ini</h3>
+                <span class="badge badge-primary">Smart Routine</span>
+              </div>
+              <div class="stack-sm">
+                <div class="highlight-box space-between">
+                  <div>
+                    <strong>1. AI Speaking Part 1–3 (10 mnt)</strong>
+                    <p class="muted">Latih kelancaran, kurangi filler ("um/like"), dan dapatkan koreksi Band 8.</p>
+                  </div>
+                  <button class="btn btn-primary btn-sm" data-goto="speaking">Mulai</button>
+                </div>
+                <div class="highlight-box space-between">
+                  <div>
+                    <strong>2. Grammar for Writing Quiz (10 mnt)</strong>
+                    <p class="muted">Fokus pada Complex Sentences, Passive Voice, dan Articles.</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" data-goto="grammar">Latihan</button>
+                </div>
+                <div class="highlight-box space-between">
+                  <div>
+                    <strong>3. Review 8 Flashcard Vocab (5 mnt)</strong>
+                    <p class="muted">Perkuat kosakata Intermediate–Advanced dengan pengucapan audio.</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" data-goto="vocab">Buka</button>
+                </div>
+                <div class="highlight-box space-between">
+                  <div>
+                    <strong>4. Evaluasi 1 Paragraf / Esai (20 mnt)</strong>
+                    <p class="muted">Cek struktur, kata repetitif, dan error grammar otomatis.</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" data-goto="writing">Tulis</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Riwayat Evaluasi Terbaru</h3>
+                <button class="btn btn-secondary btn-sm" data-goto="errors">Lihat Error Log</button>
+              </div>
+              <div id="recentHistory" class="stack-sm">
+                <p class="muted">Belum ada riwayat sesi. Mulai latihan Speaking atau Writing untuk melihat progres Band Score Anda di sini.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI SPEAKING LAB -->
+        <section class="view" id="view-speaking">
+          <div class="space-between" style="margin-bottom: 16px;">
+            <div class="segmented" id="speakingPartTabs">
+              <button class="active" data-part="part1">Part 1 · Interview</button>
+              <button data-part="part2">Part 2 · Cue Card</button>
+              <button data-part="part3">Part 3 · Discussion</button>
+            </div>
+            <div class="row">
+              <select id="voiceAccent" class="select" style="width:auto; padding:7px 12px; font-size:13px;">
+                <option value="en-GB">Aksen British (UK)</option>
+                <option value="en-US">Aksen American (US)</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" id="nextSpeakingPromptBtn">↻ Ganti Pertanyaan</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items: start;">
+            <div class="speaking-stage">
+              <span class="badge badge-primary" id="speakingTopicBadge" style="margin-bottom:10px;">Hometown & Living</span>
+              <div class="examiner-orb" id="examinerOrb">
+                <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              </div>
+              <div class="examiner-status" id="examinerStatus">AI EXAMINER SIAP</div>
+              <p class="prompt-question" id="speakingQuestion"></p>
+
+              <div class="cue-card" id="cueCardBox" style="display:none;">
+                <strong>Cue Card — You should say:</strong>
+                <ul id="cueCardBullets"></ul>
+              </div>
+
+              <div class="timer-display" id="speakingTimer">00:00</div>
+
+              <div class="row" style="justify-content:center; margin-bottom:16px;">
+                <button class="btn btn-secondary" id="speakPromptBtn">🔊 Dengarkan Pertanyaan</button>
+                <button class="btn btn-secondary" id="prepTimerBtn" style="display:none;">⏱ Prep 1 Menit</button>
+                <button class="btn btn-primary" id="recordBtn">🎙 Mulai Bicara</button>
+                <button class="btn btn-danger" id="stopRecordBtn" style="display:none;">■ Selesai & Nilai</button>
+              </div>
+
+              <div class="field" style="width:100%; text-align:left; margin-bottom:10px;">
+                <label>Transkrip Jawaban Anda (live dari mikrofon atau ketik manual sebagai cadangan)</label>
+                <textarea class="textarea" id="speakingTranscript" style="min-height:130px;" placeholder="Tekan 'Mulai Bicara' dan jawab dengan suara, atau ketik jawaban bahasa Inggris Anda di sini..."></textarea>
+              </div>
+              <div class="row" style="width:100%; justify-content:space-between;">
+                <span class="muted" id="speechSupportHint">Status mikrofon akan muncul saat Anda menekan Mulai Bicara.</span>
+                <button class="btn btn-success btn-sm" id="evalSpeakingBtn">✦ Evaluasi Jawaban</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Evaluasi AI Speaking (GoPrep-Style)</h3>
+                <span class="badge badge-neutral" id="speakingOverallBadge">Band: —</span>
+              </div>
+              <div id="speakingFeedback">
+                <p class="muted">Rekam atau ketik jawaban Anda lalu tekan <strong>Evaluasi Jawaban</strong> untuk mendapatkan estimasi band pada 4 kriteria resmi IELTS, deteksi filler words, kecepatan bicara (WPM), pertanyaan lanjutan, dan contoh jawaban Band 8.0.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WRITING EVALUATOR -->
+        <section class="view" id="view-writing">
+          <div class="space-between" style="margin-bottom: 16px;">
+            <div class="segmented" id="writingTaskTabs">
+              <button class="active" data-task="task2">Task 2 · Essay (250+ kata)</button>
+              <button data-task="task1">Task 1 · Report (150+ kata)</button>
+            </div>
+            <div class="row">
+              <select id="writingPromptSelect" class="select" style="width:auto; min-width:240px; padding:7px 12px; font-size:13px;"></select>
+              <button class="btn btn-secondary btn-sm" id="writingTimerToggle">⏱ Mulai Timer</button>
+              <span class="pill" id="writingTimerDisplay">40:00</span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="space-between" style="margin-bottom:6px;">
+              <strong id="writingPromptTitle"></strong>
+              <span class="badge badge-primary" id="writingWordBadge">0 / 250 kata</span>
+            </div>
+            <p id="writingPromptText" style="font-size:14px; color:var(--text-muted); margin-bottom:10px;"></p>
+            <div class="row">
+              <span class="badge badge-neutral" id="writingTipBadge"></span>
+            </div>
+            <div class="row" id="writingIdeaBank" style="margin-top:8px;"></div>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <div class="card">
+              <div class="card-header">
+                <h3>Area Menulis Anda</h3>
+                <button class="btn btn-secondary btn-sm" id="clearWritingBtn">Bersihkan</button>
+              </div>
+              <textarea class="textarea" id="writingEditor" style="min-height:330px;" placeholder="Mulai tulis esai atau laporan IELTS Anda di sini..."></textarea>
+              <div class="space-between" style="margin-top:12px;">
+                <span class="muted" id="writingStatsLine">0 kata · 0 kalimat · 0 paragraf</span>
+                <button class="btn btn-primary" id="evaluateWritingBtn">✦ Evaluasi & Cek Kesalahan</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Hasil Evaluasi & Koreksi</h3>
+                <span class="badge badge-neutral" id="writingOverallBadge">Band: —</span>
+              </div>
+              <div id="writingFeedback">
+                <p class="muted">Tulis jawaban Anda dan klik <strong>Evaluasi & Cek Kesalahan</strong>. Sistem akan memeriksa 4 kriteria resmi IELTS, kesalahan grammar umum (termasuk jebakan penutur Indonesia), kata dasar yang perlu di-upgrade, kontraksi informal, konektor kohesi, serta struktur paragraf.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GRAMMAR STUDIO -->
+        <section class="view" id="view-grammar">
+          <div class="grid-3" id="grammarLessonGrid" style="margin-bottom:18px;"></div>
+          <div class="card" id="grammarDetailCard"></div>
+        </section>
+
+        <!-- VOCABULARY BANK -->
+        <section class="view" id="view-vocab">
+          <div class="space-between" style="margin-bottom:16px;">
+            <div class="segmented" id="vocabModeTabs">
+              <button class="active" data-mode="browse">Daftar Kata</button>
+              <button data-mode="flashcards">Flashcard 3D</button>
+              <button data-mode="quiz">Kuis Cepat</button>
+            </div>
+            <div class="row">
+              <button class="btn btn-secondary btn-sm" id="exportVocabBtn">Export JSON</button>
+              <button class="btn btn-primary btn-sm" id="openAddVocabBtn">+ Tambah Vocab</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="row">
+              <input type="text" class="input" id="vocabSearch" placeholder="Cari kata, arti, atau sinonim..." style="flex:1; min-width:200px;" />
+              <select class="select" id="vocabLevelFilter" style="width:auto;">
+                <option value="all">Semua Level</option>
+                <option value="basic">Basic (B1)</option>
+                <option value="intermediate">Intermediate (B2)</option>
+                <option value="advanced">Advanced (C1–C2)</option>
+              </select>
+              <select class="select" id="vocabTopicFilter" style="width:auto;">
+                <option value="all">Semua Topik</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="vocabBrowsePanel">
+            <div class="grid-3" id="vocabGrid"></div>
+          </div>
+
+          <div id="vocabFlashcardPanel" style="display:none;">
+            <div class="flashcard-wrap">
+              <div class="flashcard" id="flashcardEl">
+                <div class="flashcard-face flashcard-front">
+                  <span class="badge badge-primary" id="fcLevel" style="margin-bottom:10px;"></span>
+                  <h2 id="fcWord" style="font-size:32px; letter-spacing:-0.03em;"></h2>
+                  <p class="vocab-phonetic" id="fcPhonetic" style="margin:4px 0 12px;"></p>
+                  <button class="btn btn-secondary btn-sm" id="fcSpeakBtn" type="button">🔊 Dengarkan</button>
+                  <p class="muted" style="margin-top:16px;">Klik kartu untuk melihat arti & contoh kalimat</p>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <strong id="fcMeaningId" style="font-size:18px; color:var(--primary); margin-bottom:6px;"></strong>
+                  <p id="fcMeaningEn" style="font-size:14px; margin-bottom:10px;"></p>
+                  <p id="fcExample" style="font-size:13.5px; font-style:italic; color:var(--text-muted); margin-bottom:10px;"></p>
+                  <span class="badge badge-neutral" id="fcSynonyms"></span>
+                </div>
+              </div>
+            </div>
+            <div class="row" style="justify-content:center; margin-bottom:10px;">
+              <button class="btn btn-danger btn-sm" data-srs="learning">Ulangi (Again)</button>
+              <button class="btn btn-secondary btn-sm" data-srs="review">Lumayan (Good)</button>
+              <button class="btn btn-success btn-sm" data-srs="mastered">Hafal (Mastered)</button>
+              <button class="btn btn-secondary btn-sm" id="fcNextBtn">Berikutnya →</button>
+            </div>
+            <p class="muted" style="text-align:center;" id="fcCounter"></p>
+          </div>
+
+          <div id="vocabQuizPanel" style="display:none;">
+            <div class="card" style="max-width:640px; margin:0 auto;" id="vocabQuizCard"></div>
+          </div>
+        </section>
+
+        <!-- ERROR LOG -->
+        <section class="view" id="view-errors">
+          <div class="space-between" style="margin-bottom:16px;">
+            <div class="row">
+              <select class="select" id="errorSkillFilter" style="width:auto;">
+                <option value="all">Semua Skill</option>
+                <option value="Writing">Writing</option>
+                <option value="Speaking">Speaking</option>
+                <option value="Grammar">Grammar</option>
+              </select>
+              <select class="select" id="errorStatusFilter" style="width:auto;">
+                <option value="all">Semua Status</option>
+                <option value="open">Perlu Dilatih</option>
+                <option value="resolved">Sudah Dikuasai</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" id="openAddErrorBtn">+ Catat Kesalahan Manual</button>
+          </div>
+          <div class="card" id="errorListContainer"></div>
+        </section>
+
+        <!-- TOOLS / BAND CALC -->
+        <section class="view" id="view-tools">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>Kalkulator Band Score IELTS</h3>
+                <span class="badge badge-primary">Academic</span>
+              </div>
+              <div class="field">
+                <label>Listening (Benar dari 40): <strong id="calcLRawLabel">32</strong> → Band <strong id="calcLBandLabel">7.5</strong></label>
+                <input type="range" min="0" max="40" value="32" id="calcLRaw" />
+              </div>
+              <div class="field">
+                <label>Reading (Benar dari 40): <strong id="calcRRawLabel">33</strong> → Band <strong id="calcRBandLabel">7.5</strong></label>
+                <input type="range" min="0" max="40" value="33" id="calcRRaw" />
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>Writing Band</label>
+                  <select class="select" id="calcWBand">
+                    <option>5.0</option><option>5.5</option><option>6.0</option><option>6.5</option><option selected>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option><option>9.0</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Speaking Band</label>
+                  <select class="select" id="calcSBand">
+                    <option>5.0</option><option>5.5</option><option>6.0</option><option>6.5</option><option selected>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option><option>9.0</option>
+                  </select>
+                </div>
+              </div>
+              <div class="highlight-box space-between" style="margin-top:8px;">
+                <div>
+                  <span class="muted">Overall Band (Pembulatan Resmi IELTS)</span>
+                  <div style="font-size:32px; font-weight:800; color:var(--primary);" id="calcOverall">7.5</div>
+                </div>
+                <span class="badge badge-success" id="calcAvgText">Rata-rata: 7.25</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Strategi Hari H & Checklist</h3>
+                <span class="badge badge-success">British Council</span>
+              </div>
+              <div class="stack-sm">
+                <div class="issue-item good"><strong>Listening:</strong> Baca pertanyaan 30 detik sebelum audio mulai; hati-hati distractor ("actually", "however", "I meant...").</div>
+                <div class="issue-item good"><strong>Reading:</strong> Maksimal 20 menit per passage. Kerjakan Matching Headings paling akhir untuk hemat waktu.</div>
+                <div class="issue-item good"><strong>Writing:</strong> Selalu sisakan 3 menit terakhir untuk cek artikel (a/an/the), singular/plural, dan tanda baca.</div>
+                <div class="issue-item good"><strong>Speaking:</strong> Tidak ada jawaban salah. Perluas jawaban Part 1 jadi 2–3 kalimat dan hindari menghafal skrip kaku.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav" id="mobileNav">
+    <button class="active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+      Home
+    </button>
+    <button data-view="speaking">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+      Speak
+    </button>
+    <button data-view="writing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Write
+    </button>
+    <button data-view="grammar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      Grammar
+    </button>
+    <button data-view="vocab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      Vocab
+    </button>
+  </nav>
+
+  <!-- Add Custom Vocab Modal -->
+  <div class="modal-backdrop" id="vocabModal">
+    <div class="modal">
+      <div class="card-header">
+        <h3>Tambah Kosakata IELTS Baru</h3>
+        <button class="btn btn-secondary btn-sm" data-close="vocabModal">✕</button>
+      </div>
+      <form id="addVocabForm">
+        <div class="grid-2">
+          <div class="field">
+            <label>Kata / Frasa (Wajib)</label>
+            <input type="text" class="input" name="word" required placeholder="mis. ubiquitous" />
+          </div>
+          <div class="field">
+            <label>Level</label>
+            <select class="select" name="level">
+              <option value="basic">Basic (B1)</option>
+              <option value="intermediate" selected>Intermediate (B2)</option>
+              <option value="advanced">Advanced (C1–C2)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Topik</label>
+            <input type="text" class="input" name="topic" value="Academic Verbs" placeholder="Education, Environment..." />
+          </div>
+          <div class="field">
+            <label>Fonetik (Opsional)</label>
+            <input type="text" class="input" name="phonetic" placeholder="/.../" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Arti Bahasa Indonesia (Wajib)</label>
+          <input type="text" class="input" name="meaningId" required placeholder="mis. ada di mana-mana" />
+        </div>
+        <div class="field">
+          <label>Definisi Bahasa Inggris</label>
+          <input type="text" class="input" name="meaningEn" placeholder="Present or found everywhere." />
+        </div>
+        <div class="field">
+          <label>Contoh Kalimat IELTS</label>
+          <textarea class="textarea" name="example" style="min-height:80px;" placeholder="Smartphones have become ubiquitous in modern society."></textarea>
+        </div>
+        <div class="field">
+          <label>Sinonim / Collocations</label>
+          <input type="text" class="input" name="synonyms" placeholder="omnipresent, pervasive" />
+        </div>
+        <div class="row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" data-close="vocabModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan ke Bank Vocab</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Error Modal -->
+  <div class="modal-backdrop" id="errorModal">
+    <div class="modal">
+      <div class="card-header">
+        <h3>Catat Kesalahan Manual</h3>
+        <button class="btn btn-secondary btn-sm" data-close="errorModal">✕</button>
+      </div>
+      <form id="addErrorForm">
+        <div class="grid-2">
+          <div class="field">
+            <label>Skill</label>
+            <select class="select" name="skill">
+              <option value="Writing">Writing</option>
+              <option value="Speaking">Speaking</option>
+              <option value="Grammar">Grammar</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Kategori</label>
+            <input type="text" class="input" name="category" value="Grammar" placeholder="Grammar, Vocab, Cohesion..." />
+          </div>
+        </div>
+        <div class="field">
+          <label>Kalimat / Kesalahan Asli</label>
+          <input type="text" class="input" name="wrong" required placeholder="mis. Although it rained, but we went out." />
+        </div>
+        <div class="field">
+          <label>Perbaikan Band 8</label>
+          <input type="text" class="input" name="fix" required placeholder="mis. Although it rained, we went out." />
+        </div>
+        <div class="field">
+          <label>Catatan / Aturan</label>
+          <textarea class="textarea" name="note" style="min-height:70px;" placeholder="Jangan gunakan although dan but dalam satu kalimat."></textarea>
+        </div>
+        <div class="row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" data-close="errorModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Kesalahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="card-header">
+        <h3>Target & Tanggal Ujian IELTS</h3>
+        <button class="btn btn-secondary btn-sm" data-close="settingsModal">✕</button>
+      </div>
+      <form id="settingsForm">
+        <div class="field">
+          <label>Tanggal Ujian</label>
+          <input type="date" class="input" name="examDate" id="settingsExamDate" />
+        </div>
+        <div class="field">
+          <label>Target Overall Band</label>
+          <select class="select" name="targetBand" id="settingsTargetBand">
+            <option value="6.5">6.5</option>
+            <option value="7.0">7.0</option>
+            <option value="7.5">7.5</option>
+            <option value="8.0">8.0</option>
+            <option value="8.5">8.5</option>
+          </select>
+        </div>
+        <div class="row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" data-close="settingsModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
